@@ -60,6 +60,7 @@ function App() {
       setErro(dados.erro);
     } else {
       setClima(dados);
+      setCidades([]);
     }
 
   } catch {
@@ -101,20 +102,48 @@ function App() {
         </div>
       ))}
       {clima && (
-        <div>
-          <h2>{clima.cidade} - {clima.pais}</h2>
+        <div className="painel-clima">
 
-          <p>Temperatura: {clima.temperatura} °C</p>
+          <h2>📍 {clima.cidade} - {clima.pais}</h2>
 
-          <p>Sensação térmica: {clima.sensacao_termica} °C</p>
+         <div className="temperatura">
+          {clima.codigo_clima === 0 ? "☀️" :
+          clima.codigo_clima <= 2 ? "🌤️" :
+          clima.codigo_clima === 3 ? "☁️" :
+          clima.codigo_clima >= 95 ? "⛈️" :
+          clima.codigo_clima >= 71 && clima.codigo_clima <= 77 ? "❄️" :
+          clima.codigo_clima >= 85 ? "❄️" :
+          clima.codigo_clima <= 48 ? "🌫️" : "🌧️"}
 
-          <p>Umidade: {clima.umidade}%</p>
+          {clima.temperatura} °C
+        </div>
 
-          <p>Vento: {clima.vento} km/h</p>
+          <p className="condicao">{clima.condicao}</p>
 
-          <p>Condição: {clima.condicao}</p>
+          <div className="cards">
 
-          <p>Horário: {clima.horario}</p>
+            <div className="card">
+              <span>🌡️ Sensação térmica</span>
+              <h3>{clima.sensacao_termica} °C</h3>
+            </div>
+
+            <div className="card">
+              <span>💧 Umidade</span>
+              <h3>{clima.umidade}%</h3>
+            </div>
+
+            <div className="card">
+              <span>💨 Velocidade do vento</span>
+              <h3>{clima.vento} km/h</h3>
+            </div>
+
+            <div className="card">
+              <span>🕒 Data e horário</span>
+              <h3>{clima.horario.replace("T", " ")}</h3>
+            </div>
+
+          </div>
+
         </div>
       )}
     </div>
